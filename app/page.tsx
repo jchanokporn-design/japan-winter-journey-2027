@@ -196,7 +196,43 @@ export default function Home() {
 
   {section==='hotels' && <section className="section page-section"><div className="eyebrow dark">ภาพรวมที่พัก</div><h2>Hotel schedule</h2><p className="lead">ที่พักตามตารางโรงแรมในแผนการเดินทาง รวม 10 คืน</p><div className="hotel-list">{hotels.map((h,i)=><article className="hotel-row" key={h.name}><div className="hotel-index">0{i+1}</div><div><small>{h.dates} · {h.nights}</small><h3>{h.name}</h3><p>{h.place}</p></div><a href={h.url} target="_blank" rel="noreferrer">Map ↗</a></article>)}</div><div className="note"><b>หมายเหตุเรื่องที่จอดรถ</b><p>เอกสารระบุว่า Loisir Hotel Kyoto Toji ไม่มีที่จอดรถของโรงแรม และแนะนำลานจอดแบบหยอดเหรียญบริเวณ Toji Station โปรดตรวจสอบค่าจอดและข้อจำกัด ณ วันเข้าพัก</p><a href="https://maps.app.goo.gl/LAvLCsxxjixcZfZC8" target="_blank" rel="noreferrer">Open nearby parking ↗</a></div></section>}
 
-  {section==='budget' && <section className="section page-section"><div className="eyebrow dark">สรุปค่าใช้จ่ายทริป</div><h2>รายละเอียดงบประมาณ</h2><p className="lead">แสดงค่าใช้จ่ายอ้างอิงต่อคนจากสไลด์ต้นฉบับ ไม่แสดงยอดส่วนบุคคลหรือสถานะการชำระเงิน</p><div className="currency-toggle"><button className={currency==='JPY'?'selected':''} onClick={()=>setCurrency('JPY')}>JPY</button><button className={currency==='THB'?'selected':''} onClick={()=>setCurrency('THB')}>THB</button></div><div className="budget-grid">{budgetRows.map(r=><article className="budget-card" key={r.label}><small>ESTIMATED · PER PERSON</small><h3>{r.label}</h3><strong>{currency==='JPY'?r.jpy:r.thb}</strong><p>{r.note}</p></article>)}</div><div className="note"><b>Budget exclusions</b><p>ไม่รวมยอดค่าเครื่องบิน โรงแรม รถเช่า และยอดเงินของผู้เดินทางแต่ละคน เนื่องจากเป็นข้อมูลการเงินส่วนตัวในเอกสารต้นทาง ค่าใช้จ่ายจริงอาจเปลี่ยนตามอัตราแลกเปลี่ยน ราคา และการเลือกใช้บริการ</p></div></section>}
+  {section==='budget' && <section className="section page-section"><div className="eyebrow dark">สรุปค่าใช้จ่ายทริป</div><h2>รายละเอียดงบประมาณ</h2><p className="lead">แสดงค่าใช้จ่ายอ้างอิงต่อคนจากสไลด์ต้นฉบับ ไม่แสดงยอดส่วนบุคคลหรือสถานะการชำระเงิน</p><div className="currency-toggle"><button className={currency==='JPY'?'selected':''} onClick={()=>setCurrency('JPY')}>JPY</button><button className={currency==='THB'?'selected':''} onClick={()=>setCurrency('THB')}>THB</button></div><div className="budget-grid">{budgetRows.map(r=><article className="budget-card" key={r.label}><small>ประมาณการ · ต่อคน</small><h3>{r.label}</h3><strong>{currency==='JPY'?r.jpy:r.thb}</strong><p>{r.note}</p></article>)}</div>
+   <h3 className="subheading">รายละเอียดค่าเข้าชมสถานที่ · สไลด์หน้า 38 และ 47</h3>
+   <div className="hotel-list">
+    {[
+     ['18 ก.พ.','อาริมะออนเซ็น (Arima Onsen)','¥650–1,200','ประมาณ ฿156–288','น้ำตกมิโนะเข้าฟรี'],
+     ['19 ก.พ.','วัดคุรามะเดระ (Kurama-dera) + เคเบิลคาร์','¥700','ประมาณ ฿168','ศาลเจ้าคิฟุเนะเข้าฟรี'],
+     ['20 ก.พ.','วัดน้ำใส (Kiyomizu-dera)','¥500','ประมาณ ฿120','ซันเนนซากะ / นินเนนซากะ / กิออน เดินชมฟรี'],
+     ['21 ก.พ.','วัดทองคินคะคุจิ (Kinkaku-ji)','¥500','ประมาณ ฿120','ศาลเจ้าฟูชิมิอินาริเข้าฟรี'],
+     ['21 ก.พ.','วัดโทจิ (Toji Temple)','¥500–800 หรือสำรอง ¥1,200','ประมาณ ฿120–288','ราคาพิเศษช่วง Kyoto Winter Journey ต้องตรวจประกาศปี 2027'],
+     ['23 ก.พ.','หมู่บ้านชิราคาวาโกะ (Shirakawa-go)','ฟรี – ¥600','ฟรี – ฿144','เข้าบ้านโบราณ เช่น บ้านวาดะ 300–600 เยน'],
+     ['24 ก.พ.','กระเช้าชินโฮทากะ (Shinhotaka Ropeway)','¥3,800','ประมาณ ฿912','ตั๋วกระเช้า 2 ชั้น ไป-กลับ'],
+     ['24 ก.พ.','ทาคายาม่าจินยะ (Takayama Jinya)','¥500','ประมาณ ฿120','ย่านเมืองเก่าซันมาจิซูจิเดินชมฟรี'],
+     ['25 ก.พ.','เมืองเกโระออนเซ็น (Gero Onsen)','ฟรี','ฟรี','แช่เท้าและเดินชมเมือง'],
+     ['26 ก.พ.','ปราสาทโอซาก้า (Osaka Castle)','¥1,200','ประมาณ ฿288','พิพิธภัณฑ์ปราสาท'],
+     ['26 ก.พ.','หอคอยสึเทนคาคุ (Tsutenkaku)','¥1,500','ประมาณ ฿360','ตรวจสอบแพ็กเกจและโซนเข้าชม'],
+     ['26 ก.พ.','อาเบโนะ ฮารุกัส 300 (Harukas 300)','¥2,200','ประมาณ ฿484','ราคาอ้างอิงผู้ใหญ่'],
+     ['26 ก.พ.','พิพิธภัณฑ์สัตว์น้ำไคยูคัง (Kaiyukan)','ประมาณ ¥2,300','ประมาณ ฿506','ราคาผู้ใหญ่โดยประมาณ'],
+     ['26 ก.พ.','อุเมดะสกายบิลดิ้ง (Umeda Sky Building)','ประมาณ ¥2,000','ประมาณ ฿440','จุดชมวิวเมือง'],
+     ['26 ก.พ.','เท็มโปซัง (Tempozan)','ฟรี','ฟรี','ชิงช้าสวรรค์มีค่าใช้จ่ายแยก']
+    ].map((r,i)=><article className="hotel-row" key={i}><div className="hotel-index">{String(i+1).padStart(2,'0')}</div><div><small>{r[0]}</small><h3>{r[1]}</h3><p>{r[4]}</p></div><div style={{textAlign:'right'}}><b>{r[2]}</b><p>{r[3]}</p></div></article>)}
+   </div>
+   <div className="note"><b>ยอดรวมอ้างอิงตามสไลด์หน้า 47</b><p>รวมค่าเข้าชมประมาณ ¥15,200 ต่อคน (ประมาณ ฿3,344 ที่อัตราแลกเปลี่ยน 0.22 บาท/เยน) รายการนี้เป็นชุดงบประมาณเพิ่มเติมจากตารางหน้า 38 จึงไม่ควรนำยอดรวมทั้งสองตารางมาบวกซ้ำกัน</p></div>
+   <h3 className="subheading">ค่าเดินทางรถไฟและ Metro · สไลด์หน้า 39 และ 45</h3>
+   <div className="hotel-list">
+    {[
+     ['25 ก.พ. ช่วงเย็น','รถบัสหรือรถไฟใต้ดิน Daikokucho ↔ Dotonbori','¥400','ประมาณ ฿96'],
+     ['26 ก.พ. เต็มวัน','Osaka Amazing Pass 1-Day','¥3,500','ประมาณ ฿840'],
+     ['26 ก.พ. เต็มวัน','Enjoy Eco Card (วันธรรมดา)','¥820','ประมาณ ฿197'],
+     ['27 ก.พ. ช่วงเช้า','Nankai Rapi:t Namba → สนามบิน KIX','¥1,490','ประมาณ ฿358']
+    ].map((r,i)=><article className="hotel-row" key={i}><div className="hotel-index">{String(i+1).padStart(2,'0')}</div><div><small>{r[0]}</small><h3>{r[1]}</h3></div><div style={{textAlign:'right'}}><b>{r[2]}</b><p>{r[3]}</p></div></article>)}
+   </div>
+   <div className="budget-grid"><article className="budget-card"><small>ทางเลือกที่ 1 · เน้นเข้าชมด้านใน</small><h3>Osaka Amazing Pass</h3><strong>¥5,390 / คน</strong><p>400 เยน + 3,500 เยน + 1,490 เยน รวมตามสไลด์หน้า 39</p></article><article className="budget-card"><small>ทางเลือกที่ 2 · เน้นเดินถ่ายรูปด้านนอก</small><h3>Enjoy Eco Card</h3><strong>¥2,710 / คน</strong><p>400 เยน + 820 เยน + 1,490 เยน รวมตามสไลด์หน้า 39</p></article></div>
+   <h3 className="subheading">ค่าใช้จ่าย Biwako Valley · สไลด์หน้า 40</h3>
+   <div className="budget-grid"><article className="budget-card"><small>ตัวเลือก 1 · ไม่เล่นสกี</small><h3>บัตรชมวิวและเล่นหิมะ (Sightseeing Ticket)</h3><strong>ประมาณ ¥10,250 / คน</strong><p>บัตรเข้า 4,500–5,000 เยน + เช่าชุดกันหิมะ 4,500 เยน (ถ้าจำเป็น) + ค่าจอดรถ 250 เยน + ล็อกเกอร์ 500 เยน</p></article><article className="budget-card"><small>ตัวเลือก 2 · เล่นสกีหรือสโนว์บอร์ด</small><h3>บัตร 1 วัน + เช่าอุปกรณ์ (Wear Set)</h3><strong>ประมาณ ¥16,050 / คน</strong><p>บัตร Ropeway และ Ski Lift 6,000–6,300 เยน + ชุดอุปกรณ์ 9,000 เยน + ค่าจอดรถ 250 เยน + ล็อกเกอร์ 500 เยน หมวกกันน็อกและอุปกรณ์เสริมคิดเพิ่ม</p></article></div>
+   <div className="note"><b>บัตรที่ควรมี</b><p>ICOCA ใช้กับ JR / Subway / รถไฟเอกชน / รถบัสที่รองรับได้สะดวก เอกสารแนะนำว่าไม่จำเป็นต้องซื้อ JR Pass สำหรับแผนนี้ และควรตรวจสอบราคากับเวลาเปิดให้บริการจริงอีกครั้งก่อนเดินทาง</p></div>
+   <div className="note"><b>หมายเหตุการคำนวณ</b><p>ราคาในสไลด์เป็นราคาอ้างอิงและอาจมีการเปลี่ยนแปลง โดยเฉพาะ Toji, Kaiyukan, Harukas 300 และ Umeda Sky Building สำหรับปี 2027 ควรตรวจประกาศทางการก่อนซื้อบัตร</p></div>
+   <div className="note"><b>Budget exclusions</b><p>ไม่รวมยอดค่าเครื่องบิน โรงแรม รถเช่า และยอดเงินของผู้เดินทางแต่ละคน เนื่องจากเป็นข้อมูลการเงินส่วนตัวในเอกสารต้นทาง ค่าใช้จ่ายจริงอาจเปลี่ยนตามอัตราแลกเปลี่ยน ราคา และการเลือกใช้บริการ</p></div></section>}
 
   {section==='gallery' && <section className="section page-section"><div className="eyebrow dark">ภาพบรรยากาศระหว่างทริป</div><h2>อัลบั้มภาพรายวัน</h2><p className="lead">ภาพถ่ายสถานที่จากสไลด์ต้นฉบับ จัดแสดงแยกตามวันเดินทาง</p><div className="gallery-grid">{photos.map(p=><article className="gallery-card" key={p.title}><img src={p.src} alt={p.title} loading="lazy"/><div><b>{p.title}</b><span>{p.sub}</span><a href={p.credit} target="_blank" rel="noreferrer">View photo source ↗</a></div></article>)}</div><p className="small-muted">เครดิตภาพและแหล่งที่มาระบุใต้ภาพแต่ละใบ ภาพเป็นภาพถ่ายจริงจากแหล่งเผยแพร่ของสถานที่หรือสื่อท่องเที่ยว ไม่ใช่ภาพถ่ายในวันเดินทางของทริปนี้</p></section>}
 
