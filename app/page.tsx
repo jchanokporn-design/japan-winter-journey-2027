@@ -133,7 +133,7 @@ const dailyHotels: (HotelInfo | null)[] = [
  {name:'Tabino Hotel Hida Takayama',dates:'23–25 ก.พ. 2027 · 2 คืน',priceJpy:'รวมช่วงเข้าพักประมาณ ¥15,797',priceThb:'รวมช่วงเข้าพัก ฿3,475.40',priceNote:'แสดงยอดจองทั้งช่วง 23–25 ก.พ. ไม่ใช่ราคาต่อคืน',taxJpy:'ประมาณ ¥400 รวม 2 คน',taxThb:'ประมาณ ฿88',taxNote:'¥100/คน/คืน × 2 คน × 2 คืน',parking:'มีลานจอดกลางแจ้งในโรงแรมประมาณ 65 คัน และมีจุดจอดฟรีหน้าโรงแรม (13-1 Matsunokimachi) พร้อมคูปองลดค่าจอดในเมือง 50%',map:'https://maps.app.goo.gl/2X91uW3xmSaD3FGi7'},
  {name:'Hotel Relief Namba Daikokuchou',dates:'25–27 ก.พ. 2027 · 2 คืน',priceJpy:'ประมาณ ¥15,747',priceThb:'฿3,464.32',priceNote:'ราคาห้องรวม 2 คืนตามเอกสารจอง รวมอาหารเช้า',taxJpy:'ประมาณ ¥800 รวม 2 คน',taxThb:'ประมาณ ฿176',taxNote:'คิดเบื้องต้น ¥200/คน/คืน อาจได้รับยกเว้นหากราคาห้องต่อคนต่ำกว่าเกณฑ์',parking:'ไม่มีที่จอดรถของโรงแรม ตามแผนฝากกระเป๋าแล้วนำรถไปคืนศูนย์เช่าในย่าน Daikokucho/Namba',map:'https://maps.app.goo.gl/5EaGwtMiqqveT8b66'},
  {name:'Hotel Relief Namba Daikokuchou',dates:'25–27 ก.พ. 2027 · 2 คืน',priceJpy:'รวมช่วงเข้าพักประมาณ ¥15,747',priceThb:'รวมช่วงเข้าพัก ฿3,464.32',priceNote:'แสดงยอดจองทั้งช่วง 25–27 ก.พ. ไม่ใช่ราคาต่อคืน',taxJpy:'ประมาณ ¥800 รวม 2 คน',taxThb:'ประมาณ ฿176',taxNote:'คิดเบื้องต้น ¥200/คน/คืน อาจได้รับยกเว้นหากราคาห้องต่อคนต่ำกว่าเกณฑ์',parking:'ไม่มีที่จอดรถของโรงแรม ตามแผนคืนรถเช่าวันที่ 25 ก.พ.',map:'https://maps.app.goo.gl/5EaGwtMiqqveT8b66'},
- null
+ {name:'Hotel Relief Namba Daikokuchou',dates:'เช็กเอาต์ 27 ก.พ. 2027 · คืนสุดท้าย 25–27 ก.พ.',priceJpy:'ไม่มีค่าห้องเพิ่มในวันนี้',priceThb:'รวมอยู่ในยอดจอง 2 คืน ฿3,464.32',priceNote:'ยอดจองแสดงในวันที่ 25–26 ก.พ. แล้ว',taxJpy:'รวมภาษีไว้ในช่วงเข้าพักประมาณ ¥800',taxThb:'ประมาณ ฿176 รวม 2 คน',taxNote:'ไม่คิดซ้ำในวันเช็กเอาต์',parking:'ไม่มีที่จอดรถของโรงแรม และวันนี้เดินทางด้วยรถไฟจาก Nankai Namba ไปสนามบิน',map:'https://maps.app.goo.gl/5EaGwtMiqqveT8b66'}
 ];
 
 const feeForStop = (title: string): string | undefined => {
@@ -148,6 +148,7 @@ const feeForStop = (title: string): string | undefined => {
  if (title.includes('Takayama Jinya') || title.includes('ทาคายาม่าจินยะ')) return 'ค่าเข้าชม ¥500 (ประมาณ ฿110) ต่อคน';
  if (title.includes('ปราสาทโอซาก้า') || title.includes('Osaka Castle')) return 'ค่าเข้าชมพิพิธภัณฑ์ ¥1,200 (ประมาณ ฿264) ต่อคน';
  if (title.includes('Tsutenkaku') || title.includes('สึเทนคาคุ')) return 'ค่าเข้าชมประมาณ ¥1,500 (ประมาณ ฿330) ต่อคน';
+ if (title.includes('Biwako Valley') || title.includes('บิวะโกะ')) return 'งบกิจกรรมโดยประมาณ: ชมวิว/เล่นหิมะ ¥10,250 (฿2,255) หรือเล่นสกีพร้อมเช่าอุปกรณ์ ¥16,050 (฿3,531) ต่อคน';
  if (title.includes('Namba Yasaka')) return 'เข้าชมศาลเจ้าฟรี';
  return undefined;
 };
