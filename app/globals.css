@@ -58,3 +58,19 @@ body{background:#fff;color:var(--ink)}
 .note{background:#fbf5ee;border-color:#eadfd4}
 .site-footer{background:#6f2029;color:#fff4eb}
 .site-footer p,.site-footer span{color:#e8d4ca}
+
+
+/* Use the supplied Japan Winter Journey poster as the homepage hero */
+.hero{
+  height:auto;
+  aspect-ratio:16 / 9;
+  min-height:0;
+  padding:0;
+  display:block;
+  color:transparent;
+  background:#f7f0e5 url('/gallery/cover-japan-2027.webp.png') center center / cover no-repeat;
+}
+.hero-shade,.hero-copy,.hero-label{display:none}
+@media(max-width:680px){
+  .hero{aspect-ratio:16 / 9;background-position:center center}
+}
