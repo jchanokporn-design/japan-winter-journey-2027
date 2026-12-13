@@ -1,81 +1,208 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
-const days = [
-  { date: '17 FEB', place: 'Osaka · Kansai Airport', title: 'Arrival in Japan', notes: ['Arrive at Kansai International Airport', 'Pick up Toyota rental car', 'Stay: Hatago Inn Kansai Airport'] },
-  { date: '18 FEB', place: 'Kobe · Amagasaki', title: 'Kobe Exploration', notes: ['Travel toward Kobe', 'Explore the planned Kobe stops', 'Stay: Y’s Hotel Amagasaki'] },
-  { date: '19 FEB', place: 'Kyoto', title: 'Journey to Kyoto', notes: ['Drive to Kyoto', 'Explore Kyoto city', 'Stay: Loisir Hotel Kyoto Toji'] },
-  { date: '20 FEB', place: 'Kyoto', title: 'Kyoto Heritage Day', notes: ['Visit selected temples and cultural sites', 'Enjoy local food and neighbourhood walks'] },
-  { date: '21 FEB', place: 'Biwako Valley', title: 'Winter & Snow Experience', notes: ['Biwako Valley visit', 'Return to Kyoto'] },
-  { date: '22 FEB', place: 'Kyoto', title: 'Kyoto Discovery', notes: ['Continue the Kyoto itinerary', 'Stay: Loisir Hotel Kyoto Toji'] },
-  { date: '23 FEB', place: 'Takayama', title: 'Scenic Drive to Takayama', notes: ['Travel toward Hida Takayama', 'Stay: Tabino Hotel Hida Takayama'] },
-  { date: '24 FEB', place: 'Takayama', title: 'Hida Takayama', notes: ['Explore Takayama and nearby attractions', 'Second night in Takayama'] },
-  { date: '25 FEB', place: 'Osaka', title: 'Return to Osaka', notes: ['Return Toyota rental car', 'Travel to Osaka', 'Stay: Hotel Relief Namba Daikokuchou'] },
-  { date: '26 FEB', place: 'Osaka', title: 'Osaka City Day', notes: ['Explore Osaka at your own pace', 'Final full day in Japan'] },
-  { date: '27 FEB', place: 'Departure', title: 'Farewell Japan', notes: ['Check out and travel to the airport', 'Departure day'] },
+type Stop = { time: string; title: string; detail?: string; map?: string };
+type Day = { date: string; area: string; theme: string; hotel: string; stops: Stop[]; note?: string; map: string };
+
+const days: Day[] = [
+ {date:'17 FEB',area:'Kansai Airport → Osaka',theme:'Arrival · First Night Osaka',hotel:'Hatago Inn Kansai Airport',map:'https://www.google.com/maps/dir/Kansai+International+Airport/Hatago+Inn+Kansai+Airport/',stops:[
+  {time:'08:15',title:'ออกเดินทางจากกรุงเทพฯ',detail:'เวลาในแผนต้นทาง'},
+  {time:'15:45',title:'ถึง Kansai International Airport (KIX)',detail:'รับกระเป๋าและผ่าน Immigration'},
+  {time:'16:00–17:30',title:'รับรถเช่า Toyota',detail:'รับรถและเตรียมอุปกรณ์เดินทาง'},
+  {time:'17:30–19:00',title:'ขับรถจาก KIX ไปยังโรงแรม',detail:'เส้นทางเข้าสู่ Osaka'},
+  {time:'19:00 เป็นต้นไป',title:'Check-in และรับประทานอาหารเย็น',detail:'พัก Hatago Inn Kansai Airport'}
+ ]},
+ {date:'18 FEB',area:'Minoo → Arima Onsen → Amagasaki',theme:'Nature + Onsen',hotel:"Y's Hotel Amagasaki",map:'https://www.google.com/maps/dir/Osaka/Minoh+Park/Arima+Onsen/Y%27s+Hotel+Amagasaki/',stops:[
+  {time:'07:30',title:'Breakfast'},
+  {time:'08:30',title:'ออกจาก Osaka ไป Minoo Park'},
+  {time:'ประมาณ 09:30',title:'Minoo Park และ Minoo Falls',detail:'เดินเที่ยวธรรมชาติและน้ำตก',map:'https://maps.app.goo.gl/Zxrtx7jnDzZnheYu7'},
+  {time:'11:30–12:30',title:'Lunch'},
+  {time:'12:30',title:'เดินทางไป Arima Onsen',detail:'ในแผนระบุประมาณ 20 นาที / 13 กม.',map:'https://maps.app.goo.gl/S1dPNKf4WA2RCP8x6'},
+  {time:'13:30–16:30',title:'Arima Onsen Town',detail:'เดินเมืองเก่า คาเฟ่ ของกิน และเลือกแช่ออนเซ็น'},
+  {time:'16:30–18:00',title:'เดินทางไป Amagasaki และ Check-in'},
+  {time:'เย็น',title:'Dinner Kobe',detail:'แผนแนะนำมื้อพิเศษ Kobe Beef / Teppanyaki'}
+ ]},
+ {date:'19 FEB',area:'Kobe → Kyoto · Kifune → Kurama',theme:'Kifune + Mt. Kurama + Kyoto Old Town',hotel:'Loisir Hotel Kyoto Toji',map:'https://www.google.com/maps/dir/Y%27s+Hotel+Amagasaki/Kifune+Shrine/Kurama-dera/Loisir+Hotel+Kyoto+Toji/',stops:[
+  {time:'07:00',title:'Breakfast และ Check-out จาก Kobe'},
+  {time:'08:00',title:'ออกเดินทางไป Kyoto'},
+  {time:'10:00',title:'Kifune Shrine',map:'https://maps.app.goo.gl/aFyiGFJtKZxGm1737'},
+  {time:'11:00',title:'เดินเที่ยว Kifune'},
+  {time:'11:30–12:00',title:'Lunch / Café'},
+  {time:'12:30',title:'เดินทางไป Kurama',map:'https://maps.app.goo.gl/i56or3oMbCY7Bc9t9'},
+  {time:'13:00–14:00',title:'Mt. Kurama / Kurama-dera'},
+  {time:'14:00–16:30',title:'เดินทางเข้า Kyoto และ Check-in'},
+  {time:'17:00 เป็นต้นไป',title:'Sannenzaka / Higashiyama และ Dinner'}
+ ],note:'แผนต้นทางแนะนำว่า หากหิมะหรือน้ำแข็งมาก ไม่ควรฝืนเส้นทางเดินเขา Kurama สามารถเที่ยว Kifune แล้วเปลี่ยนเป็นเที่ยวในเมือง Kyoto ได้'},
+ {date:'20 FEB',area:'Kyoto · Higashiyama',theme:'Classic Kyoto',hotel:'Loisir Hotel Kyoto Toji',map:'https://www.google.com/maps/dir/Kiyomizu-dera/Sannenzaka/Ninenzaka/Higashiyama/Yasaka+Shrine/Gion/Hanamikoji/',stops:[
+  {time:'07:30',title:'Breakfast'},
+  {time:'08:30',title:'ออกจากโรงแรม'},
+  {time:'09:00–11:00',title:'Kiyomizu-dera',map:'https://maps.app.goo.gl/psNVdL3yheswgUNV6'},
+  {time:'11:00–12:30',title:'Sannenzaka / Ninenzaka',map:'https://maps.app.goo.gl/XN3u4gukfhHQybgg6'},
+  {time:'12:30',title:'Lunch'},
+  {time:'14:00',title:'เดิน Higashiyama',map:'https://maps.app.goo.gl/nFPfkvNWXYR3RWox6'},
+  {time:'15:00',title:'Yasaka Shrine',map:'https://maps.app.goo.gl/iGTAfG8rBeRbobP88'},
+  {time:'16:00',title:'Gion'},
+  {time:'17:00',title:'Hanamikoji'},
+  {time:'18:00 เป็นต้นไป',title:'Dinner และกลับโรงแรม'}
+ ]},
+ {date:'21 FEB',area:'Kyoto · Fushimi → Kinkakuji → Toji',theme:'Kyoto Landmark Day',hotel:'Loisir Hotel Kyoto Toji',map:'https://www.google.com/maps/dir/Fushimi+Inari+Taisha/Kinkaku-ji/To-ji+Temple/',stops:[
+  {time:'07:00',title:'Breakfast'},
+  {time:'07:30',title:'ออกจากที่พัก'},
+  {time:'08:00–10:00',title:'Fushimi Inari',map:'https://maps.app.goo.gl/UAYG7WzVNu6WjNTZ8'},
+  {time:'10:00–11:00',title:'เดินทาง'},
+  {time:'11:00–12:30',title:'Lunch'},
+  {time:'13:00–14:30',title:'Kinkakuji',map:'https://maps.app.goo.gl/4dMYorqmPCJyYbVq8'},
+  {time:'15:00–16:30',title:'Toji Temple'},
+  {time:'17:00',title:'กลับที่พักและพักผ่อน'},
+ ],note:'Option ในแผน: หากมีเวลา อาจแวะ Nishiki Market'},
+ {date:'22 FEB',area:'Biwako Valley · Shiga',theme:'Winter Ski Day',hotel:'Loisir Hotel Kyoto Toji',map:'https://www.google.com/maps/search/?api=1&query=Biwako+Valley+Parking+Gate+びわ湖バレイ駐車場ゲート',stops:[
+  {time:'08:30–10:00',title:'เดินทางจาก Kyoto ไป Biwako Valley'},
+  {time:'10:00–10:45',title:'จอดรถ แลกตั๋ว และเช่าอุปกรณ์'},
+  {time:'10:45–12:30',title:'ขึ้น Ropeway และเล่นหิมะช่วงเช้า'},
+  {time:'12:30–13:45',title:'Lunch บนเขา'},
+  {time:'13:45–15:45',title:'เล่นหิมะช่วงบ่าย / ชมวิว'},
+  {time:'15:45–16:30',title:'ลงกระเช้า คืนอุปกรณ์ และเตรียมกลับ'},
+  {time:'16:30–18:00',title:'ขับรถกลับ Kyoto'}
+ ],note:'จุด GPS ที่ระบุในภาคผนวกคือ “びわ湖バレイ駐車場ゲート” (Biwako Valley Parking Gate) พร้อมคำเตือนให้ปักหมุดลานจอดรถ ไม่ใช่จุดชมวิวบนยอดเขา'},
+ {date:'23 FEB',area:'Kyoto → Shirakawa-go → Takayama',theme:'Snow Village Road Trip',hotel:'Tabino Hotel Hida Takayama',map:'https://www.google.com/maps/dir/Loisir+Hotel+Kyoto+Toji/Hirugano+Kogen+Service+Area/Shirakawa-go/Tabino+Hotel+Hida+Takayama/',stops:[
+  {time:'09:30–10:00',title:'Check-out Loisir Hotel Kyoto Toji และออกเดินทาง'},
+  {time:'10:00–12:30',title:'ขับรถขึ้นทางด่วนมุ่งหน้าสู่ Gifu',detail:'แผนระบุช่วงแรกประมาณ 210 กม.'},
+  {time:'12:30–13:30',title:'พักกลางวันที่ Hirugano Kogen Service Area'},
+  {time:'13:30–14:15',title:'เดินทางไป Shirakawa-go',detail:'แผนระบุประมาณ 45 กม.'},
+  {time:'14:15–16:30',title:'Shirakawa-go และ Ogimachi Castle Observation Deck'},
+  {time:'16:30–17:20',title:'ขับรถเข้า Takayama',detail:'แผนระบุประมาณ 50 กม.'},
+  {time:'17:20–18:30',title:'Check-in และพักที่ Tabino Hotel'},
+  {time:'18:30–20:30',title:'Dinner · Hida Beef และกลับโรงแรม'}
+ ]},
+ {date:'24 FEB',area:'Takayama · Shinhotaka',theme:'Hida Takayama & Japan Alps',hotel:'Tabino Hotel Hida Takayama',map:'https://www.google.com/maps/dir/Miyagawa+Morning+Market/Shinhotaka+Ropeway/Sanmachi+Suji/Hida+Folk+Village/',stops:[
+  {time:'08:30–09:30',title:'Miyagawa Morning Market'},
+  {time:'09:30–10:30',title:'ขับรถไป Shinhotaka Ropeway',detail:'แผนระบุประมาณ 48 กม.'},
+  {time:'10:30–13:00',title:'Shinhotaka Ropeway และชมวิว Japan Alps'},
+  {time:'13:00–14:00',title:'ขับรถกลับเข้าเมือง Takayama'},
+  {time:'14:00–17:00',title:'Sanmachi Suji, Nakabashi Bridge, Takayama Jinya และ Hida Folk Village'},
+  {time:'17:00–19:30',title:'Winter Hida Takayama Light-Up และ Dinner'},
+  {time:'19:30–20:00',title:'กลับโรงแรมและพักผ่อน'}
+ ]},
+ {date:'25 FEB',area:'Takayama → Gero → Osaka',theme:'Return to Osaka · Return Rental Car',hotel:'Hotel Relief Namba Daikokuchou',map:'https://www.google.com/maps/dir/Takayama/Gero+Onsen/Toki+Premium+Outlets/Hotel+Relief+Namba+Daikokuchou/',stops:[
+  {time:'08:30–10:00',title:'Check-out และ Miyagawa Morning Market'},
+  {time:'10:00–11:00',title:'ขับรถไป Gero Onsen',detail:'แผนระบุประมาณ 50 กม.'},
+  {time:'11:00–13:00',title:'Gero Onsen Town และ Foot Bath'},
+  {time:'13:00–16:30',title:'เดินทางกลับ Osaka ผ่าน Toki Premium Outlets',detail:'แผนระบุช่วงขับรถหลักประมาณ 255 กม. / 3.5 ชม.'},
+  {time:'16:30–16:50',title:'Drop กระเป๋าที่ Hotel Relief Namba Daikokuchou'},
+  {time:'16:50–17:30',title:'เติมน้ำมันและคืนรถเช่า Toyota',map:'https://maps.app.goo.gl/PaGb5jZCftbLF58P6'},
+  {time:'18:15–19:15',title:'Namba Yasaka Shrine'},
+  {time:'19:15–22:00',title:'Dotonbori และ Shinsaibashi'}
+ ]},
+ {date:'26 FEB',area:'Osaka · Castle → Shinsekai → Umeda',theme:'Osaka Old Town & Final Shopping',hotel:'Hotel Relief Namba Daikokuchou',map:'https://www.google.com/maps/dir/Osaka+Castle/Shinsekai/Tsutenkaku/Janjan+Yokocho/Abeno+Harukas/Umeda+Sky+Building/',stops:[
+  {time:'09:30–10:15',title:'เดินทางจาก Daikokucho ไป Osaka Castle'},
+  {time:'10:15–12:15',title:'Osaka Castle และสวนรอบปราสาท'},
+  {time:'12:15–13:00',title:'เดินทางสู่ Shinsekai'},
+  {time:'13:00–14:30',title:'Lunch และ Shinsekai / Tsutenkaku'},
+  {time:'14:30–16:30',title:'Namba / Kuromon Market และช้อปปิ้ง'},
+  {time:'16:30–20:30',title:'Umeda / Osaka Station และ Umeda Sky Building'},
+  {time:'20:30 เป็นต้นไป',title:'Dinner และกลับโรงแรม'}
+ ]},
+ {date:'27 FEB',area:'Osaka → Kansai Airport → Bangkok',theme:'Departure Day',hotel:'—',map:'https://www.google.com/maps/dir/Hotel+Relief+Namba+Daikokuchou/Nankai+Namba+Station/Kansai+International+Airport/',stops:[
+  {time:'06:45–07:30',title:'Check-out จากโรงแรม'},
+  {time:'07:30–07:50',title:'เดินทางไป Nankai Namba Station'},
+  {time:'08:00–08:45',title:'รถไฟ Nankai ไป Kansai International Airport (KIX)'},
+  {time:'08:45–10:15',title:'Check-in, โหลดกระเป๋า และผ่าน Security'},
+  {time:'10:15–11:00',title:'Duty Free และเตรียมขึ้นเครื่อง'},
+  {time:'11:00',title:'ออกเดินทางกลับกรุงเทพฯ'}
+ ],note:'ไม่แสดงหมายเลขเที่ยวบินบนเว็บไซต์สาธารณะตามที่กำหนด'}
 ];
 
 const hotels = [
-  ['17–18 FEB', 'Hatago Inn Kansai Airport', '1 night', 'Kansai Airport'],
-  ['18–19 FEB', 'Y’s Hotel Amagasaki', '1 night', 'Amagasaki'],
-  ['19–23 FEB', 'Loisir Hotel Kyoto Toji', '4 nights', 'Kyoto'],
-  ['23–25 FEB', 'Tabino Hotel Hida Takayama', '2 nights', 'Takayama'],
-  ['25–27 FEB', 'Hotel Relief Namba Daikokuchou', '2 nights', 'Osaka'],
+ {dates:'17–18 FEB',name:'Hatago Inn Kansai Airport',nights:'1 คืน',place:'Osaka / Kansai Airport',url:'https://maps.app.goo.gl/as6Xy4gbka8qnb4r6'},
+ {dates:'18–19 FEB',name:"Y's Hotel Amagasaki",nights:'1 คืน',place:'Amagasaki',url:'https://maps.app.goo.gl/5Z2Rc7gbk1f2SbUQ'},
+ {dates:'19–23 FEB',name:'Loisir Hotel Kyoto Toji',nights:'4 คืน',place:'Kyoto · ไม่มีที่จอดรถของโรงแรม',url:'https://maps.app.goo.gl/kcieQNd8zdFfjLKA8'},
+ {dates:'23–25 FEB',name:'Tabino Hotel Hida Takayama',nights:'2 คืน',place:'Takayama',url:'https://maps.app.goo.gl/2X91uW3xmSaD3FGi7'},
+ {dates:'25–27 FEB',name:'Hotel Relief Namba Daikokuchou',nights:'2 คืน',place:'Osaka / Namba',url:'https://maps.app.goo.gl/5EaGwtMiqqveT8b66'}
+];
+
+const checklist = [
+ {group:'Documents',items:['Passport','International Driving Permit (IDP)','Hotel bookings','Rental car booking','Travel insurance','Credit cards','สำเนา Passport และ IDP','Screenshot booking']},
+ {group:'Clothing',items:['Heattech / Thermal 3–4 ชุด','Down jacket 1 ตัว','Fleece / Sweater 2 ตัว','เสื้อแขนยาว 3–4 ตัว','กางเกงขายาว 3 ตัว','Thermal pants 1–2 ตัว','ถุงมือ / ผ้าพันคอ / หมวกไหมพรม','ถุงเท้าหนา 4–5 คู่','รองเท้า Waterproof']},
+ {group:'Electronics',items:['eSIM / SIM','Power bank','USB-C cable และ Charging adapter','Universal adapter','Car charger และ Phone holder','AirTag / Tracker','Offline Google Maps','ICOCA']},
+ {group:'Car & Ski',items:['IDP และเอกสารรถเช่า','ETC card (ตรวจสอบกับบริษัทรถ)','อุปกรณ์ฤดูหนาว / Snow-chain ตามเงื่อนไขรถ','Thermal top และ pants สำหรับวัน Ski','Thick socks','Waterproof gloves และ shoes','Neck warmer / Beanie / Hand warmer']}
+];
+
+const photos = [
+ {title:'Kyoto · Higashiyama',sub:'Sannenzaka & Kiyomizu-dera',src:'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=85'},
+ {title:'Shirakawa-go',sub:'Historic snow village',src:'https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1000&q=85'},
+ {title:'Takayama',sub:'Traditional old town',src:'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=1000&q=85'},
+ {title:'Japan Alps',sub:'Shinhotaka winter scenery',src:'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1000&q=85'},
+ {title:'Osaka',sub:'City lights & Dotonbori',src:'https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=1000&q=85'},
+ {title:'Biwako Valley',sub:'Snow day & lake views',src:'https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=1000&q=85'}
+];
+
+type Section = 'home'|'itinerary'|'map'|'hotels'|'budget'|'gallery'|'checklist'|'guide';
+const menu: {id:Section;label:string;icon:string}[] = [
+ {id:'home',label:'Overview',icon:'⌂'},{id:'itinerary',label:'Daily itinerary',icon:'▦'},{id:'map',label:'Travel map',icon:'⌖'},{id:'hotels',label:'Hotels',icon:'⌂'},{id:'budget',label:'Budget guide',icon:'¥'},{id:'gallery',label:'Photo gallery',icon:'▧'},{id:'checklist',label:'Checklist',icon:'✓'},{id:'guide',label:'Travel guide',icon:'✧'}
 ];
 
 export default function Home() {
-  const [activeDay, setActiveDay] = useState(0);
-  const day = days[activeDay];
-  const route = 'https://www.google.com/maps/dir/Osaka/Kobe/Kyoto/Biwako+Valley/Takayama/Osaka/';
-  return (
-    <main>
-      <header className="topbar">
-        <a className="brand" href="#top"><span className="monogram">雪</span><span>JAPAN <b>WINTER JOURNEY</b><small>17–27 FEBRUARY 2027</small></span></a>
-        <nav><a href="#overview">Overview</a><a href="#itinerary">Itinerary</a><a href="#stays">Hotels</a><a href="#map">Travel map</a></nav>
-        <a className="nav-cta" href="#itinerary">Explore trip ↗</a>
-      </header>
+ const [section,setSection] = useState<Section>('home');
+ const [activeDay,setActiveDay] = useState(0);
+ const [checked,setChecked] = useState<string[]>([]);
+ const [currency,setCurrency] = useState<'JPY'|'THB'>('JPY');
+ const [menuOpen,setMenuOpen] = useState(false);
+ const progress = Math.round(checked.length/checklist.reduce((n,g)=>n+g.items.length,0)*100);
+ const day = days[activeDay];
+ const totalTasks = checklist.reduce((n,g)=>n+g.items.length,0);
+ const budgetRows = useMemo(()=>[
+  {label:'อาหารและค่าใช้จ่ายทั่วไป',jpy:'¥66,000',thb:'ประมาณ ฿14,520',note:'ประมาณการใน PDF: ¥6,000 × 11 วัน / คน'},
+  {label:'รถไฟและ Metro',jpy:'¥5,000–8,000',thb:'ประมาณ ฿1,100–1,760',note:'ประมาณการต่อคน ไม่รวมรถเช่า'},
+  {label:'Arima Onsen',jpy:'ประมาณ ¥1,500',thb:'ประมาณ ฿330',note:'ประมาณการต่อคน'},
+  {label:'Biwako ski + rental set',jpy:'ประมาณ ¥12,300',thb:'ประมาณ ฿2,700',note:'Gondola/Lift + Ski/Snowboard set + Wear ตามเอกสาร'}
+ ],[]);
+ const switchTo=(s:Section)=>{setSection(s);setMenuOpen(false);window.scrollTo({top:0,behavior:'smooth'});};
+ const mapsLink=(url:string)=>url;
+ return <main className="app-shell">
+  <header className="topbar">
+   <a className="brand" href="#" onClick={e=>{e.preventDefault();switchTo('home')}}><span className="monogram">雪</span><span>JAPAN <b>WINTER JOURNEY</b><small>17–27 FEBRUARY 2027</small></span></a>
+   <button className="mobile-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle menu">☰</button>
+   <nav className={menuOpen?'nav-open':''}>{menu.map(m=><button key={m.id} className={section===m.id?'nav-active':''} onClick={()=>switchTo(m.id)}>{m.label}</button>)}</nav>
+   <button className="nav-cta" onClick={()=>switchTo('itinerary')}>Explore trip ↗</button>
+  </header>
 
-      <section className="hero" id="top">
-        <div className="hero-shade" />
-        <div className="hero-copy">
-          <div className="eyebrow">✧ JAPAN WINTER COLLECTION · 2027</div>
-          <h1>A winter journey<br/><i>through Japan.</i></h1>
-          <p>From the energy of Osaka to the timeless streets of Kyoto and the alpine charm of Takayama.</p>
-          <div className="hero-facts"><span>▦ &nbsp;17–27 FEB 2027</span><span>⌖ &nbsp;OSAKA · KOBE · KYOTO · TAKAYAMA</span></div>
-          <a className="gold-button" href="#itinerary">EXPLORE THE JOURNEY　↗</a>
-        </div>
-        <div className="hero-label">11 DAYS <span>·</span> 10 NIGHTS</div>
-      </section>
+  {section==='home' && <>
+   <section className="hero" id="top"><div className="hero-shade"/><div className="hero-copy"><div className="eyebrow">✧ JAPAN WINTER COLLECTION · 2027</div><h1>A winter journey<br/><i>through Japan.</i></h1><p>11 days across Osaka, Kobe, Kyoto, Biwako and the alpine landscapes of Takayama.</p><div className="hero-facts"><span>▦ &nbsp;17–27 FEB 2027</span><span>⌖ &nbsp;OSAKA · KOBE · KYOTO · TAKAYAMA</span></div><button className="gold-button" onClick={()=>switchTo('itinerary')}>EXPLORE THE JOURNEY　↗</button></div><div className="hero-label">11 DAYS <span>·</span> 10 NIGHTS</div></section>
+   <section className="stats"><div><small>TRIP DURATION</small><strong>11 <em>Days</em></strong></div><div><small>HOTEL NIGHTS</small><strong>10 <em>Nights</em></strong></div><div><small>DESTINATIONS</small><strong>05 <em>Areas</em></strong></div><div><small>TRAVEL STYLE</small><strong>ROAD <em>Trip</em></strong></div></section>
+   <section className="section"><div className="section-heading"><div><div className="eyebrow dark">YOUR JOURNEY, DAY BY DAY</div><h2>Explore the itinerary</h2><p>เลือกวันเพื่อดูแผนการเดินทางและเปิดแผนที่นำทาง</p></div><span className="tag">11 DAYS / 2027</span></div>
+    <div className="home-day-grid">{days.map((d,i)=><button key={d.date} className="home-day" onClick={()=>{setActiveDay(i);switchTo('itinerary')}}><small>DAY {String(i+1).padStart(2,'0')} · {d.date}</small><b>{d.theme}</b><span>{d.area}</span><i>View day ↗</i></button>)}</div>
+   </section>
+   <section className="section soft"><div className="section-heading"><div><div className="eyebrow dark">STAY & REST</div><h2>Hotel schedule</h2><p>ที่พักทั้ง 5 ช่วง รวม 10 คืน</p></div><button className="text-link" onClick={()=>switchTo('hotels')}>VIEW ALL HOTELS ↗</button></div><div className="hotel-grid">{hotels.map(h=><article className="hotel" key={h.name}><div className="hotel-symbol">⌂</div><small>{h.dates} · {h.nights}</small><h3>{h.name}</h3><p>{h.place}</p></article>)}</div></section>
+   <section className="section map-section"><div><div className="eyebrow dark">THE ROAD AHEAD</div><h2>Across Japan</h2><p>Osaka → Kobe / Amagasaki → Kyoto → Shirakawa-go → Takayama → Osaka</p><button className="text-link" onClick={()=>switchTo('map')}>OPEN TRAVEL MAP ↗</button></div><div className="map-visual"><div className="map-caption">WINTER ROAD TRIP<br/>HONSHU · JAPAN</div><span className="map-point p1">OSAKA</span><span className="map-point p2">KOBE</span><span className="map-point p3">KYOTO</span><span className="map-point p4">BIWAKO</span><span className="map-point p5">TAKAYAMA</span><div className="map-path"/></div></section>
+   <section className="section soft"><div className="section-heading"><div><div className="eyebrow dark">GET READY</div><h2>Travel essentials</h2><p>เช็กลิสต์เอกสาร เสื้อผ้า อุปกรณ์ และรถเช่า</p></div><button className="text-link" onClick={()=>switchTo('checklist')}>OPEN CHECKLIST ↗</button></div><div className="progress-card"><div><b>Checklist progress</b><span>{checked.length} / {totalTasks} completed</span></div><div className="progress-track"><i style={{width:progress+'%'}}/></div></div></section>
+  </>}
 
-      <section className="stats" id="overview">
-        <div><small>TRIP DURATION</small><strong>11 <em>Days</em></strong></div>
-        <div><small>HOTEL NIGHTS</small><strong>10 <em>Nights</em></strong></div>
-        <div><small>DESTINATIONS</small><strong>04 <em>Regions</em></strong></div>
-        <div><small>TRAVEL STYLE</small><strong>ROAD <em>Trip</em></strong></div>
-      </section>
+  {section==='itinerary' && <section className="section page-section"><div className="eyebrow dark">DAY-BY-DAY TRAVEL PLAN</div><h2>Daily itinerary</h2><p className="lead">กำหนดการตามเอกสารแผนเที่ยว 17–27 กุมภาพันธ์ 2027</p>
+   <div className="day-tabs">{days.map((d,i)=><button key={d.date} className={activeDay===i?'selected':''} onClick={()=>setActiveDay(i)}><small>DAY {i+1}</small><b>{d.date}</b></button>)}</div>
+   <div className="day-detail"><div className="day-detail-head"><div><div className="eyebrow dark">DAY {String(activeDay+1).padStart(2,'0')} · {day.date} 2027</div><h3>{day.theme}</h3><p>{day.area}</p></div><a className="map-button" href={mapsLink(day.map)} target="_blank" rel="noreferrer">⌖ Open Google Maps ↗</a></div>
+    <div className="timeline">{day.stops.map((s,i)=><div className="timeline-item" key={i}><time>{s.time}</time><div className="timeline-dot"/><div className="timeline-content"><b>{s.title}</b>{s.detail&&<p>{s.detail}</p>}{s.map&&<a href={s.map} target="_blank" rel="noreferrer">Open location ↗</a>}</div></div>)}</div>
+    {day.note&&<div className="note"><b>Travel note</b><p>{day.note}</p></div>}
+    <div className="day-controls"><button disabled={activeDay===0} onClick={()=>setActiveDay(v=>Math.max(0,v-1))}>← Previous day</button><span>{activeDay+1} / 11</span><button disabled={activeDay===10} onClick={()=>setActiveDay(v=>Math.min(10,v+1))}>Next day →</button></div>
+   </div>
+  </section>}
 
-      <section className="section" id="itinerary">
-        <div className="section-heading"><div><div className="eyebrow dark">YOUR JOURNEY, DAY BY DAY</div><h2>Daily itinerary</h2><p>Select a day to explore the travel plan.</p></div><span className="tag">11 DAYS / 2027</span></div>
-        <div className="itinerary">
-          <div className="day-list">{days.map((d,i)=><button key={d.date+d.place} className={activeDay===i?'day active':'day'} onClick={()=>setActiveDay(i)}><b>DAY {String(i+1).padStart(2,'0')}</b><span>{d.date}</span><label>{d.place}</label><span>›</span></button>)}</div>
-          <article className="day-card"><div className="eyebrow dark">DAY {String(activeDay+1).padStart(2,'0')}　·　{day.date} 2027</div><h3>{day.title}</h3><p className="place">⌖　{day.place}</p><div className="rule"/>{day.notes.map((n,i)=><div className="activity" key={i}><span>✦</span>{n}</div>)}<a className="text-link" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(day.place+', Japan')} target="_blank" rel="noreferrer">OPEN THIS DAY IN GOOGLE MAPS ↗</a></article>
-        </div>
-      </section>
+  {section==='map' && <section className="section page-section"><div className="eyebrow dark">ROUTE & NAVIGATION</div><h2>Travel map</h2><p className="lead">เลือกเปิดเส้นทางรวม หรือแผนที่ของแต่ละวันใน Google Maps</p>
+   <div className="map-summary"><div className="map-visual large-map"><div className="map-caption">JAPAN WINTER ROAD TRIP<br/>OSAKA · KYOTO · GIFU · SHIGA</div><span className="map-point p1">OSAKA</span><span className="map-point p2">KOBE</span><span className="map-point p3">KYOTO</span><span className="map-point p4">BIWAKO</span><span className="map-point p5">TAKAYAMA</span><div className="map-path"/></div><div className="map-route-list"><h3>Trip route</h3>{['Osaka / Kansai Airport','Minoo & Arima Onsen / Kobe','Kyoto','Biwako Valley','Shirakawa-go & Takayama','Gero Onsen','Osaka'].map((x,i)=><div className="route-step" key={x}><span>{String(i+1).padStart(2,'0')}</span>{x}</div>)}<a className="map-button" href="https://www.google.com/maps/dir/Kansai+International+Airport/Minoh+Park/Arima+Onsen/Kifune+Shrine/Kiyomizu-dera/Biwako+Valley/Shirakawa-go/Takayama/Gero+Onsen/Osaka/" target="_blank" rel="noreferrer">Open multi-stop route ↗</a></div></div>
+   <h3 className="subheading">Daily driving & walking maps</h3><div className="route-cards">{days.map((d,i)=><article className="route-card" key={d.date}><small>DAY {i+1} · {d.date}</small><b>{d.theme}</b><p>{d.area}</p><a href={d.map} target="_blank" rel="noreferrer">Open Google Maps ↗</a></article>)}</div>
+   <div className="note"><b>Navigation note · Biwako Valley</b><p>ภาคผนวก PDF ระบุให้ค้นหา “びわ湖バレイ駐車場ゲート” (Biwako Valley Parking Gate) และไม่ปักหมุดยอดเขาโดยตรง โปรดตรวจสภาพถนนและยางฤดูหนาวก่อนขับขึ้นเขา</p></div>
+  </section>}
 
-      <section className="section soft" id="stays">
-        <div className="section-heading"><div><div className="eyebrow dark">REST & RECHARGE</div><h2>Hotel schedule</h2><p>Accommodation summary based on the booking overview.</p></div><span className="tag">10 NIGHTS</span></div>
-        <div className="hotel-grid">{hotels.map(h=><article className="hotel" key={h[1]}><div className="hotel-symbol">⌂</div><small>{h[0]} · {h[2]}</small><h3>{h[1]}</h3><p>{h[3]}</p></article>)}</div>
-      </section>
+  {section==='hotels' && <section className="section page-section"><div className="eyebrow dark">ACCOMMODATION OVERVIEW</div><h2>Hotel schedule</h2><p className="lead">ที่พักตามตารางโรงแรมในแผนการเดินทาง รวม 10 คืน</p><div className="hotel-list">{hotels.map((h,i)=><article className="hotel-row" key={h.name}><div className="hotel-index">0{i+1}</div><div><small>{h.dates} · {h.nights}</small><h3>{h.name}</h3><p>{h.place}</p></div><a href={h.url} target="_blank" rel="noreferrer">Map ↗</a></article>)}</div><div className="note"><b>Parking reminder</b><p>เอกสารระบุว่า Loisir Hotel Kyoto Toji ไม่มีที่จอดรถของโรงแรม และแนะนำลานจอดแบบหยอดเหรียญบริเวณ Toji Station โปรดตรวจสอบค่าจอดและข้อจำกัด ณ วันเข้าพัก</p><a href="https://maps.app.goo.gl/LAvLCsxxjixcZfZC8" target="_blank" rel="noreferrer">Open nearby parking ↗</a></div></section>}
 
-      <section className="section map-section" id="map">
-        <div><div className="eyebrow dark">THE ROAD AHEAD</div><h2>Across Japan</h2><p>Connect the cities and mountain landscapes of your winter journey.</p><div className="route">{['Osaka','Kobe','Kyoto','Biwako Valley','Takayama','Osaka'].map((p,i)=><div key={p+i}><span>{String(i+1).padStart(2,'0')}</span>{p}</div>)}</div><a className="text-link" href={route} target="_blank" rel="noreferrer">OPEN ROUTE IN GOOGLE MAPS ↗</a></div>
-        <div className="map-visual"><div className="map-caption">WINTER ROAD TRIP<br/>HONSHU · JAPAN</div><span className="map-point p1">OSAKA</span><span className="map-point p2">KOBE</span><span className="map-point p3">KYOTO</span><span className="map-point p4">BIWAKO</span><span className="map-point p5">TAKAYAMA</span><div className="map-path"/></div>
-      </section>
+  {section==='budget' && <section className="section page-section"><div className="eyebrow dark">TRIP COST REFERENCE</div><h2>Budget guide</h2><p className="lead">แสดงเฉพาะค่าใช้จ่ายอ้างอิงทั่วไปจากเอกสาร ไม่แสดงยอดส่วนบุคคลหรือสถานะการชำระเงิน</p><div className="currency-toggle"><button className={currency==='JPY'?'selected':''} onClick={()=>setCurrency('JPY')}>JPY</button><button className={currency==='THB'?'selected':''} onClick={()=>setCurrency('THB')}>THB</button></div><div className="budget-grid">{budgetRows.map(r=><article className="budget-card" key={r.label}><small>ESTIMATED · PER PERSON</small><h3>{r.label}</h3><strong>{currency==='JPY'?r.jpy:r.thb}</strong><p>{r.note}</p></article>)}</div><div className="note"><b>Budget exclusions</b><p>ไม่รวมยอดค่าเครื่องบิน โรงแรม รถเช่า และยอดเงินของผู้เดินทางแต่ละคน เนื่องจากเป็นข้อมูลการเงินส่วนตัวในเอกสารต้นทาง ค่าใช้จ่ายจริงอาจเปลี่ยนตามอัตราแลกเปลี่ยน ราคา และการเลือกใช้บริการ</p></div></section>}
 
-      <section className="closing"><div className="eyebrow">TRAVEL WELL · TRAVEL TOGETHER</div><h2>Let the winter memories begin.</h2><p>Japan · February 2027</p></section>
-      <footer>JAPAN WINTER JOURNEY 2027 <span>PERSONAL TRAVEL PLANNER · PUBLIC VIEW</span></footer>
-      <div className="disclaimer">Planning preview: itinerary stops, route distances, driving times, attraction hours and prices still require verification against the final trip document. Flight numbers and individual payment information are intentionally excluded.</div>
-    </main>
-  );
+  {section==='gallery' && <section className="section page-section"><div className="eyebrow dark">WINTER MOMENTS</div><h2>Photo gallery</h2><p className="lead">ภาพบรรยากาศประกอบสถานที่ในเส้นทางทริป ภาพเป็นภาพประกอบ ไม่ใช่ภาพถ่ายยืนยันสภาพอากาศในวันเดินทาง</p><div className="gallery-grid">{photos.map(p=><article className="gallery-card" key={p.title}><img src={p.src} alt={p.title}/><div><b>{p.title}</b><span>{p.sub}</span></div></article>)}</div></section>}
+
+  {section==='checklist' && <section className="section page-section"><div className="eyebrow dark">PACKING & PREPARATION</div><h2>Travel checklist</h2><p className="lead">รายการเตรียมตัวตามภาคผนวกในแผนเที่ยว กดติ๊กเพื่อบันทึกความคืบหน้าในหน้านี้</p><div className="progress-card"><div><b>Preparation progress</b><span>{checked.length} / {totalTasks} · {progress}%</span></div><div className="progress-track"><i style={{width:progress+'%'}}/></div></div><div className="check-grid">{checklist.map(g=><article className="check-group" key={g.group}><h3>{g.group}</h3>{g.items.map(item=><label className="check-item" key={item}><input type="checkbox" checked={checked.includes(item)} onChange={e=>setChecked(old=>e.target.checked?[...old,item]:old.filter(x=>x!==item))}/><span>{item}</span></label>)}</article>)}</div><p className="small-muted">หมายเหตุ: สถานะ Checklist จะอยู่ในหน้านี้ระหว่างเปิดใช้งาน และยังไม่ซิงก์ข้ามอุปกรณ์</p></section>}
+
+  {section==='guide' && <section className="section page-section"><div className="eyebrow dark">USEFUL TRAVEL NOTES</div><h2>Travel guide</h2><p className="lead">ข้อควรจำจากเอกสารทริปก่อนออกเดินทาง</p><div className="guide-grid"><article><span>🚗</span><h3>Rental car</h3><p>แผนระบุรถ Toyota พร้อมยางฤดูหนาว ประกัน และ ETC ควรตรวจสอบเงื่อนไขรถ อุปกรณ์ฤดูหนาว และจุดคืนรถสาขา Daikokucho ก่อนวันเดินทาง</p><a href="https://rent.toyota.co.jp/th/reservation/recommended/" target="_blank" rel="noreferrer">Toyota Rent a Car ↗</a></article><article><span>❄</span><h3>Winter driving</h3><p>ช่วงขึ้นเขา Biwako Valley และเส้นทางไป Takayama อาจมีหิมะหรือน้ำแข็ง ตรวจสภาพอากาศและถนนก่อนออกเดินทาง และอย่าฝืนเส้นทางหากไม่ปลอดภัย</p></article><article><span>🎿</span><h3>Ski day</h3><p>แผนกำหนดวัน Ski วันที่ 22 ก.พ. และระบุค่าเช่าอุปกรณ์เป็นราคาอ้างอิง ควรตรวจสอบการเปิดให้บริการและราคาฤดูกาล 2027 อีกครั้ง</p><a href="https://www.biwako-valley.com/" target="_blank" rel="noreferrer">Biwako Valley official site ↗</a></article><article><span>🚆</span><h3>Public transport</h3><p>เอกสารแนะนำ ICOCA สำหรับ JR, Subway, รถไฟเอกชน และรถบัสที่รองรับ ไม่จำเป็นต้องซื้อ JR Pass สำหรับแผนนี้ตามคำแนะนำในเอกสาร</p></article><article><span>🧳</span><h3>Departure day</h3><p>วันที่ 27 ก.พ. เดินทางจาก Nankai Namba ไป KIX โดยเผื่อเวลาสำหรับเช็กอิน โหลดสัมภาระ และผ่าน Security</p></article><article><span>📌</span><h3>Before you go</h3><p>ตรวจสอบเวลาเปิดทำการ การจองล่วงหน้า สภาพอากาศ ค่าเข้าชม และสถานะการเดินรถจากแหล่งทางการอีกครั้งก่อนเดินทาง</p></article></div></section>}
+
+  <footer className="site-footer"><div>JAPAN WINTER JOURNEY 2027</div><span>PERSONAL TRAVEL PLANNER · PUBLIC VIEW</span><p>Prepared from the trip planning document. Opening hours, fares, road conditions and reservations should be rechecked before travel.</p></footer>
+ </main>;
 }
