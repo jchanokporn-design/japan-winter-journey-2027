@@ -180,7 +180,7 @@ export default function Home() {
  const [activeDay,setActiveDay] = useState(0);
  const [checked,setChecked] = useState<string[]>([]);
  const [currency,setCurrency] = useState<'JPY'|'THB'>('JPY');
- const [menuOpen,setMenuOpen] = useState(false);
+ const [menuOpen,setMenuOpen] = useState(true);
  const progress = Math.round(checked.length/checklist.reduce((n,g)=>n+g.items.length,0)*100);
  const day = days[activeDay];
  const totalTasks = checklist.reduce((n,g)=>n+g.items.length,0);
