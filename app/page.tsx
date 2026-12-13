@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 
 type Stop = { time: string; title: string; detail?: string; map?: string };
+type HotelInfo = { name: string; dates: string; priceJpy: string; priceThb: string; priceNote: string; taxJpy: string; taxThb: string; taxNote: string; parking: string; map: string };
 type Day = { date: string; area: string; theme: string; hotel: string; stops: Stop[]; note?: string; map: string };
 
 const days: Day[] = [
@@ -120,6 +121,37 @@ const hotels = [
  {dates:'25–27 FEB',name:'Hotel Relief Namba Daikokuchou',nights:'2 คืน',place:'Osaka / Namba',url:'https://maps.app.goo.gl/5EaGwtMiqqveT8b66'}
 ];
 
+
+const dailyHotels: (HotelInfo | null)[] = [
+ {name:'Hatago Inn Kansai Airport',dates:'17–18 ก.พ. 2027 · 1 คืน',priceJpy:'ประมาณ ¥6,622',priceThb:'฿1,456.91',priceNote:'ราคาห้องตามเอกสารจอง ไม่รวมอาหารเช้า',taxJpy:'ประมาณ ¥400 รวม 2 คน',taxThb:'ประมาณ ฿88',taxNote:'คิดเบื้องต้น ¥200/คน/คืน อาจได้รับยกเว้นหากราคาห้องต่อคนต่ำกว่าเกณฑ์',parking:'มีลานจอดกลางแจ้งภายในโรงแรม 86 คัน ไม่จำกัดความสูง',map:'https://maps.app.goo.gl/as6Xy4gbka8qnb4r6'},
+ {name:"Y's Hotel Amagasaki",dates:'18–19 ก.พ. 2027 · 1 คืน',priceJpy:'ประมาณ ¥8,529',priceThb:'฿1,876.44',priceNote:'ราคาห้องตามเอกสารจอง ไม่รวมอาหารเช้า',taxJpy:'ไม่มีภาษีตามเอกสารจอง',taxThb:'฿0',taxNote:'No Tax ในเอกสารจอง',parking:'มีที่จอดรถแบบลิฟต์อัตโนมัติ แต่จำกัดความสูง หากเป็นรถมินิแวนทรงสูงให้ใช้ลานกลางแจ้ง',map:'https://maps.app.goo.gl/5Z2Rc7gbk1f2SbUQ'},
+ {name:'Loisir Hotel Kyoto Toji',dates:'19–22 ก.พ. 2027 · 3 คืน (ยอดจองทั้งช่วง)',priceJpy:'ประมาณ ¥30,109',priceThb:'฿6,623.97',priceNote:'ราคาห้องรวม 3 คืนตามเอกสารจอง ไม่รวมอาหารเช้า',taxJpy:'ประมาณ ¥2,400 รวม 2 คน',taxThb:'ประมาณ ฿528',taxNote:'ประเมินจาก ¥200/คน/คืน × 2 คน × 3 คืน',parking:'ไม่มีที่จอดรถของโรงแรม แนะนำตรวจสอบลานจอดแบบหยอดเหรียญใกล้สถานี Toji',map:'https://maps.app.goo.gl/kcieQNd8zdFfjLKA8'},
+ {name:'Loisir Hotel Kyoto Toji',dates:'19–22 ก.พ. 2027 · ยอดจอง 3 คืน',priceJpy:'รวมช่วงเข้าพักประมาณ ¥30,109',priceThb:'รวมช่วงเข้าพัก ฿6,623.97',priceNote:'แสดงยอดจองทั้งช่วง 19–22 ก.พ. ไม่ใช่ราคาต่อคืน',taxJpy:'ประมาณ ¥2,400 รวม 2 คน',taxThb:'ประมาณ ฿528',taxNote:'ประเมินจาก ¥200/คน/คืน × 2 คน × 3 คืน',parking:'ไม่มีที่จอดรถของโรงแรม แนะนำตรวจสอบลานจอดแบบหยอดเหรียญใกล้สถานี Toji',map:'https://maps.app.goo.gl/kcieQNd8zdFfjLKA8'},
+ {name:'Loisir Hotel Kyoto Toji',dates:'19–22 ก.พ. 2027 · ยอดจอง 3 คืน',priceJpy:'รวมช่วงเข้าพักประมาณ ¥30,109',priceThb:'รวมช่วงเข้าพัก ฿6,623.97',priceNote:'แสดงยอดจองทั้งช่วง 19–22 ก.พ. ไม่ใช่ราคาต่อคืน',taxJpy:'ประมาณ ¥2,400 รวม 2 คน',taxThb:'ประมาณ ฿528',taxNote:'ประเมินจาก ¥200/คน/คืน × 2 คน × 3 คืน',parking:'ไม่มีที่จอดรถของโรงแรม แนะนำตรวจสอบลานจอดแบบหยอดเหรียญใกล้สถานี Toji',map:'https://maps.app.goo.gl/kcieQNd8zdFfjLKA8'},
+ {name:'Loisir Hotel Kyoto Toji',dates:'22–23 ก.พ. 2027 · 1 คืน',priceJpy:'ประมาณ ¥7,486',priceThb:'฿1,647.02',priceNote:'ราคาห้องตามเอกสารจอง ไม่รวมอาหารเช้า',taxJpy:'ประมาณ ¥800 รวม 2 คน',taxThb:'ประมาณ ฿176',taxNote:'ประเมินจาก ¥200/คน/คืน × 2 คน × 1 คืน',parking:'ไม่มีที่จอดรถของโรงแรม แนะนำตรวจสอบลานจอดแบบหยอดเหรียญใกล้สถานี Toji',map:'https://maps.app.goo.gl/kcieQNd8zdFfjLKA8'},
+ {name:'Tabino Hotel Hida Takayama',dates:'23–25 ก.พ. 2027 · 2 คืน',priceJpy:'ประมาณ ¥15,797',priceThb:'฿3,475.40',priceNote:'ราคาห้องรวม 2 คืนตามเอกสารจอง ไม่รวมอาหารเช้า',taxJpy:'ประมาณ ¥400 รวม 2 คน',taxThb:'ประมาณ ฿88',taxNote:'¥100/คน/คืน × 2 คน × 2 คืน',parking:'มีลานจอดกลางแจ้งในโรงแรมประมาณ 65 คัน และมีจุดจอดฟรีหน้าโรงแรม (13-1 Matsunokimachi) พร้อมคูปองลดค่าจอดในเมือง 50%',map:'https://maps.app.goo.gl/2X91uW3xmSaD3FGi7'},
+ {name:'Tabino Hotel Hida Takayama',dates:'23–25 ก.พ. 2027 · 2 คืน',priceJpy:'รวมช่วงเข้าพักประมาณ ¥15,797',priceThb:'รวมช่วงเข้าพัก ฿3,475.40',priceNote:'แสดงยอดจองทั้งช่วง 23–25 ก.พ. ไม่ใช่ราคาต่อคืน',taxJpy:'ประมาณ ¥400 รวม 2 คน',taxThb:'ประมาณ ฿88',taxNote:'¥100/คน/คืน × 2 คน × 2 คืน',parking:'มีลานจอดกลางแจ้งในโรงแรมประมาณ 65 คัน และมีจุดจอดฟรีหน้าโรงแรม (13-1 Matsunokimachi) พร้อมคูปองลดค่าจอดในเมือง 50%',map:'https://maps.app.goo.gl/2X91uW3xmSaD3FGi7'},
+ {name:'Hotel Relief Namba Daikokuchou',dates:'25–27 ก.พ. 2027 · 2 คืน',priceJpy:'ประมาณ ¥15,747',priceThb:'฿3,464.32',priceNote:'ราคาห้องรวม 2 คืนตามเอกสารจอง รวมอาหารเช้า',taxJpy:'ประมาณ ¥800 รวม 2 คน',taxThb:'ประมาณ ฿176',taxNote:'คิดเบื้องต้น ¥200/คน/คืน อาจได้รับยกเว้นหากราคาห้องต่อคนต่ำกว่าเกณฑ์',parking:'ไม่มีที่จอดรถของโรงแรม ตามแผนฝากกระเป๋าแล้วนำรถไปคืนศูนย์เช่าในย่าน Daikokucho/Namba',map:'https://maps.app.goo.gl/5EaGwtMiqqveT8b66'},
+ {name:'Hotel Relief Namba Daikokuchou',dates:'25–27 ก.พ. 2027 · 2 คืน',priceJpy:'รวมช่วงเข้าพักประมาณ ¥15,747',priceThb:'รวมช่วงเข้าพัก ฿3,464.32',priceNote:'แสดงยอดจองทั้งช่วง 25–27 ก.พ. ไม่ใช่ราคาต่อคืน',taxJpy:'ประมาณ ¥800 รวม 2 คน',taxThb:'ประมาณ ฿176',taxNote:'คิดเบื้องต้น ¥200/คน/คืน อาจได้รับยกเว้นหากราคาห้องต่อคนต่ำกว่าเกณฑ์',parking:'ไม่มีที่จอดรถของโรงแรม ตามแผนคืนรถเช่าวันที่ 25 ก.พ.',map:'https://maps.app.goo.gl/5EaGwtMiqqveT8b66'},
+ null
+];
+
+const feeForStop = (title: string): string | undefined => {
+ if (title.includes('Arima Onsen') || title.includes('อาริมะออนเซ็น')) return 'ค่าเข้า/ออนเซ็น ¥650–1,200 (ประมาณ ฿143–264) ต่อคน; น้ำตกมิโนะเข้าฟรี';
+ if (title.includes('Kurama-dera') || title.includes('วัดคุรามะเดระ')) return 'ค่าเข้าวัดและเคเบิลคาร์ประมาณ ¥700 (฿154) ต่อคน; ศาลเจ้าคิฟุเนะเข้าฟรี';
+ if (title.includes('Kiyomizu-dera') || title.includes('วัดน้ำใส')) return 'ค่าเข้าชม ¥500 (ประมาณ ฿110) ต่อคน';
+ if (title.includes('Kinkaku-ji') || title.includes('วัดทอง')) return 'ค่าเข้าชม ¥500 (ประมาณ ฿110) ต่อคน';
+ if (title.includes('Toji Temple') || title.includes('วัดโทจิ')) return 'ค่าเข้าชมประมาณ ¥500–800 (ประมาณ ฿110–176) ต่อคน';
+ if (title.includes('Fushimi Inari') || title.includes('ฟูชิมิอินาริ')) return 'เข้าชมฟรี';
+ if (title.includes('Shirakawa-go') || title.includes('ชิราคาวาโกะ')) return 'เดินชมหมู่บ้านฟรี; บ้านโบราณบางหลังประมาณ ¥300–600 (฿66–132) ต่อคน';
+ if (title.includes('Shinhotaka Ropeway') || title.includes('กระเช้าชินโฮทากะ')) return 'ตั๋วกระเช้า 2 ชั้น ไป-กลับ ¥3,800 (ประมาณ ฿836) ต่อคน';
+ if (title.includes('Takayama Jinya') || title.includes('ทาคายาม่าจินยะ')) return 'ค่าเข้าชม ¥500 (ประมาณ ฿110) ต่อคน';
+ if (title.includes('ปราสาทโอซาก้า') || title.includes('Osaka Castle')) return 'ค่าเข้าชมพิพิธภัณฑ์ ¥1,200 (ประมาณ ฿264) ต่อคน';
+ if (title.includes('Tsutenkaku') || title.includes('สึเทนคาคุ')) return 'ค่าเข้าชมประมาณ ¥1,500 (ประมาณ ฿330) ต่อคน';
+ if (title.includes('Namba Yasaka')) return 'เข้าชมศาลเจ้าฟรี';
+ return undefined;
+};
+
 const checklist = [
  {group:'Documents',items:['Passport','International Driving Permit (IDP)','Hotel bookings','Rental car booking','Travel insurance','Credit cards','สำเนา Passport และ IDP','Screenshot booking']},
  {group:'Clothing',items:['Heattech / Thermal 3–4 ชุด','Down jacket 1 ตัว','Fleece / Sweater 2 ตัว','เสื้อแขนยาว 3–4 ตัว','กางเกงขายาว 3 ตัว','Thermal pants 1–2 ตัว','ถุงมือ / ผ้าพันคอ / หมวกไหมพรม','ถุงเท้าหนา 4–5 คู่','รองเท้า Waterproof']},
@@ -182,7 +214,8 @@ export default function Home() {
    <div className="day-tabs">{days.map((d,i)=><button key={d.date} className={activeDay===i?'selected':''} onClick={()=>setActiveDay(i)}><small>DAY {i+1}</small><b>{d.date}</b></button>)}</div>
    <div className="day-detail"><div className="day-detail-head"><div><div className="eyebrow dark">DAY {String(activeDay+1).padStart(2,'0')} · {day.date} 2027</div><h3>{day.theme}</h3><p>{day.area}</p></div><a className="map-button" href={mapsLink(day.map)} target="_blank" rel="noreferrer">⌖ เปิด Google Maps ↗</a></div>
     <div className="day-photo-album"><img src={`/gallery/day-${String(activeDay+1).padStart(2,'0')}.jpg`} alt={`อัลบั้มภาพวันที่ ${activeDay+1} ${day.area}`}/><div><b>อัลบั้มภาพประจำวัน · วันที่ {activeDay+1}</b><span>ภาพถ่ายสถานที่จากสไลด์แผนเที่ยวต้นฉบับ</span></div></div>
-   <div className="timeline">{day.stops.map((s,i)=><div className="timeline-item" key={i}><time>{s.time}</time><div className="timeline-dot"/><div className="timeline-content"><b>{s.title}</b>{s.detail&&<p>{s.detail}</p>}{s.map&&<a href={s.map} target="_blank" rel="noreferrer">Open location ↗</a>}</div></div>)}</div>
+   {dailyHotels[activeDay] && <article className="day-hotel-card"><div className="day-hotel-top"><div><div className="eyebrow dark">ที่พักประจำวัน</div><h4>{dailyHotels[activeDay]!.name}</h4><small>{dailyHotels[activeDay]!.dates}</small></div><a className="map-button" href={dailyHotels[activeDay]!.map} target="_blank" rel="noreferrer">⌖ Google Maps ↗</a></div><div className="day-hotel-prices"><div><small>ราคาห้องพักตามเอกสาร</small><b>{dailyHotels[activeDay]!.priceJpy}</b><span>{dailyHotels[activeDay]!.priceThb}</span><p>{dailyHotels[activeDay]!.priceNote}</p></div><div><small>ภาษีโรงแรม</small><b>{dailyHotels[activeDay]!.taxJpy}</b><span>{dailyHotels[activeDay]!.taxThb}</span><p>{dailyHotels[activeDay]!.taxNote}</p></div></div><div className="day-hotel-parking"><b>🅿 ที่จอดรถ</b><p>{dailyHotels[activeDay]!.parking}</p></div></article>}
+   <div className="timeline">{day.stops.map((s,i)=><div className="timeline-item" key={i}><time>{s.time}</time><div className="timeline-dot"/><div className="timeline-content"><b>{s.title}</b>{feeForStop(s.title)&&<p className="stop-fee">🎟 {feeForStop(s.title)}</p>}{s.detail&&<p>{s.detail}</p>}{s.map&&<a href={s.map} target="_blank" rel="noreferrer">เปิดแผนที่สถานที่ ↗</a>}</div></div>)}</div>
     {day.note&&<div className="note"><b>Travel note</b><p>{day.note}</p></div>}
     <div className="day-controls"><button disabled={activeDay===0} onClick={()=>setActiveDay(v=>Math.max(0,v-1))}>← วันก่อนหน้า</button><span>{activeDay+1} / 11</span><button disabled={activeDay===10} onClick={()=>setActiveDay(v=>Math.min(10,v+1))}>วันถัดไป →</button></div>
    </div>
