@@ -6,24 +6,24 @@ type Stop = { time: string; title: string; detail?: string; map?: string };
 type Day = { date: string; area: string; theme: string; hotel: string; stops: Stop[]; note?: string; map: string };
 
 const days: Day[] = [
- {date:'17 FEB',area:'Kansai Airport → Osaka',theme:'Arrival · First Night Osaka',hotel:'Hatago Inn Kansai Airport',map:'https://www.google.com/maps/dir/Kansai+International+Airport/Hatago+Inn+Kansai+Airport/',stops:[
+ {date:'17 FEB',area:'สนามบินคันไซ → โอซาก้า',theme:'เดินทางถึงญี่ปุ่น · คืนแรกที่โอซาก้า',hotel:'Hatago Inn Kansai Airport',map:'https://www.google.com/maps/dir/Kansai+International+Airport/Hatago+Inn+Kansai+Airport/',stops:[
   {time:'08:15',title:'ออกเดินทางจากกรุงเทพฯ',detail:'เวลาในแผนต้นทาง'},
   {time:'15:45',title:'ถึง Kansai International Airport (KIX)',detail:'รับกระเป๋าและผ่าน Immigration'},
   {time:'16:00–17:30',title:'รับรถเช่า Toyota',detail:'รับรถและเตรียมอุปกรณ์เดินทาง'},
   {time:'17:30–19:00',title:'ขับรถจาก KIX ไปยังโรงแรม',detail:'เส้นทางเข้าสู่ Osaka'},
-  {time:'19:00 เป็นต้นไป',title:'Check-in และรับประทานอาหารเย็น',detail:'พัก Hatago Inn Kansai Airport'}
+  {time:'19:00 เป็นต้นไป',title:'เช็กอินและรับประทานอาหารเย็น',detail:'พัก Hatago Inn Kansai Airport'}
  ]},
- {date:'18 FEB',area:'Minoo → Arima Onsen → Amagasaki',theme:'Nature + Onsen',hotel:"Y's Hotel Amagasaki",map:'https://www.google.com/maps/dir/Osaka/Minoh+Park/Arima+Onsen/Y%27s+Hotel+Amagasaki/',stops:[
-  {time:'07:30',title:'Breakfast'},
+ {date:'18 FEB',area:'มิโนะ → อาริมะออนเซ็น → โกเบ',theme:'ธรรมชาติและออนเซ็น',hotel:"Y's Hotel Amagasaki",map:'https://www.google.com/maps/dir/Osaka/Minoh+Park/Arima+Onsen/Y%27s+Hotel+Amagasaki/',stops:[
+  {time:'07:30',title:'อาหารเช้า'},
   {time:'08:30',title:'ออกจาก Osaka ไป Minoo Park'},
   {time:'ประมาณ 09:30',title:'Minoo Park และ Minoo Falls',detail:'เดินเที่ยวธรรมชาติและน้ำตก',map:'https://maps.app.goo.gl/Zxrtx7jnDzZnheYu7'},
-  {time:'11:30–12:30',title:'Lunch'},
+  {time:'11:30–12:30',title:'อาหารกลางวัน'},
   {time:'12:30',title:'เดินทางไป Arima Onsen',detail:'ในแผนระบุประมาณ 20 นาที / 13 กม.',map:'https://maps.app.goo.gl/S1dPNKf4WA2RCP8x6'},
   {time:'13:30–16:30',title:'Arima Onsen Town',detail:'เดินเมืองเก่า คาเฟ่ ของกิน และเลือกแช่ออนเซ็น'},
   {time:'16:30–18:00',title:'เดินทางไป Amagasaki และ Check-in'},
   {time:'เย็น',title:'Dinner Kobe',detail:'แผนแนะนำมื้อพิเศษ Kobe Beef / Teppanyaki'}
  ]},
- {date:'19 FEB',area:'Kobe → Kyoto · Kifune → Kurama',theme:'Kifune + Mt. Kurama + Kyoto Old Town',hotel:'Loisir Hotel Kyoto Toji',map:'https://www.google.com/maps/dir/Y%27s+Hotel+Amagasaki/Kifune+Shrine/Kurama-dera/Loisir+Hotel+Kyoto+Toji/',stops:[
+ {date:'19 FEB',area:'โกเบ → เกียวโต · คิฟุเนะ → คุรามะ',theme:'ศาลเจ้าคิฟุเนะ + เขาคุรามะ + เมืองเก่าเกียวโต',hotel:'Loisir Hotel Kyoto Toji',map:'https://www.google.com/maps/dir/Y%27s+Hotel+Amagasaki/Kifune+Shrine/Kurama-dera/Loisir+Hotel+Kyoto+Toji/',stops:[
   {time:'07:00',title:'Breakfast และ Check-out จาก Kobe'},
   {time:'08:00',title:'ออกเดินทางไป Kyoto'},
   {time:'10:00',title:'Kifune Shrine',map:'https://maps.app.goo.gl/aFyiGFJtKZxGm1737'},
@@ -34,7 +34,7 @@ const days: Day[] = [
   {time:'14:00–16:30',title:'เดินทางเข้า Kyoto และ Check-in'},
   {time:'17:00 เป็นต้นไป',title:'Sannenzaka / Higashiyama และ Dinner'}
  ],note:'แผนต้นทางแนะนำว่า หากหิมะหรือน้ำแข็งมาก ไม่ควรฝืนเส้นทางเดินเขา Kurama สามารถเที่ยว Kifune แล้วเปลี่ยนเป็นเที่ยวในเมือง Kyoto ได้'},
- {date:'20 FEB',area:'Kyoto · Higashiyama',theme:'Classic Kyoto',hotel:'Loisir Hotel Kyoto Toji',map:'https://www.google.com/maps/dir/Kiyomizu-dera/Sannenzaka/Ninenzaka/Higashiyama/Yasaka+Shrine/Gion/Hanamikoji/',stops:[
+ {date:'20 FEB',area:'เกียวโต · ฮิงาชิยามะ',theme:'เกียวโตคลาสสิก',hotel:'Loisir Hotel Kyoto Toji',map:'https://www.google.com/maps/dir/Kiyomizu-dera/Sannenzaka/Ninenzaka/Higashiyama/Yasaka+Shrine/Gion/Hanamikoji/',stops:[
   {time:'07:30',title:'Breakfast'},
   {time:'08:30',title:'ออกจากโรงแรม'},
   {time:'09:00–11:00',title:'Kiyomizu-dera',map:'https://maps.app.goo.gl/psNVdL3yheswgUNV6'},
@@ -46,7 +46,7 @@ const days: Day[] = [
   {time:'17:00',title:'Hanamikoji'},
   {time:'18:00 เป็นต้นไป',title:'Dinner และกลับโรงแรม'}
  ]},
- {date:'21 FEB',area:'Kyoto · Fushimi → Kinkakuji → Toji',theme:'Kyoto Landmark Day',hotel:'Loisir Hotel Kyoto Toji',map:'https://www.google.com/maps/dir/Fushimi+Inari+Taisha/Kinkaku-ji/To-ji+Temple/',stops:[
+ {date:'21 FEB',area:'เกียวโต · ฟูชิมิอินาริ → คินคะคุจิ → โทจิ',theme:'แลนด์มาร์กสำคัญของเกียวโต',hotel:'Loisir Hotel Kyoto Toji',map:'https://www.google.com/maps/dir/Fushimi+Inari+Taisha/Kinkaku-ji/To-ji+Temple/',stops:[
   {time:'07:00',title:'Breakfast'},
   {time:'07:30',title:'ออกจากที่พัก'},
   {time:'08:00–10:00',title:'Fushimi Inari',map:'https://maps.app.goo.gl/UAYG7WzVNu6WjNTZ8'},
@@ -56,7 +56,7 @@ const days: Day[] = [
   {time:'15:00–16:30',title:'Toji Temple'},
   {time:'17:00',title:'กลับที่พักและพักผ่อน'},
  ],note:'Option ในแผน: หากมีเวลา อาจแวะ Nishiki Market'},
- {date:'22 FEB',area:'Biwako Valley · Shiga',theme:'Winter Ski Day',hotel:'Loisir Hotel Kyoto Toji',map:'https://www.google.com/maps/search/?api=1&query=Biwako+Valley+Parking+Gate+びわ湖バレイ駐車場ゲート',stops:[
+ {date:'22 FEB',area:'บิวะโกะวัลเลย์ · ชิงะ',theme:'วันเล่นหิมะและสกี',hotel:'Loisir Hotel Kyoto Toji',map:'https://www.google.com/maps/search/?api=1&query=Biwako+Valley+Parking+Gate+びわ湖バレイ駐車場ゲート',stops:[
   {time:'08:30–10:00',title:'เดินทางจาก Kyoto ไป Biwako Valley'},
   {time:'10:00–10:45',title:'จอดรถ แลกตั๋ว และเช่าอุปกรณ์'},
   {time:'10:45–12:30',title:'ขึ้น Ropeway และเล่นหิมะช่วงเช้า'},
@@ -65,17 +65,17 @@ const days: Day[] = [
   {time:'15:45–16:30',title:'ลงกระเช้า คืนอุปกรณ์ และเตรียมกลับ'},
   {time:'16:30–18:00',title:'ขับรถกลับ Kyoto'}
  ],note:'จุด GPS ที่ระบุในภาคผนวกคือ “びわ湖バレイ駐車場ゲート” (Biwako Valley Parking Gate) พร้อมคำเตือนให้ปักหมุดลานจอดรถ ไม่ใช่จุดชมวิวบนยอดเขา'},
- {date:'23 FEB',area:'Kyoto → Shirakawa-go → Takayama',theme:'Snow Village Road Trip',hotel:'Tabino Hotel Hida Takayama',map:'https://www.google.com/maps/dir/Loisir+Hotel+Kyoto+Toji/Hirugano+Kogen+Service+Area/Shirakawa-go/Tabino+Hotel+Hida+Takayama/',stops:[
+ {date:'23 FEB',area:'เกียวโต → ชิราคาวาโกะ → ทาคายาม่า',theme:'เดินทางสู่หมู่บ้านหิมะ',hotel:'Tabino Hotel Hida Takayama',map:'https://www.google.com/maps/dir/Loisir+Hotel+Kyoto+Toji/Hirugano+Kogen+Service+Area/Shirakawa-go/Tabino+Hotel+Hida+Takayama/',stops:[
   {time:'09:30–10:00',title:'Check-out Loisir Hotel Kyoto Toji และออกเดินทาง'},
   {time:'10:00–12:30',title:'ขับรถขึ้นทางด่วนมุ่งหน้าสู่ Gifu',detail:'แผนระบุช่วงแรกประมาณ 210 กม.'},
   {time:'12:30–13:30',title:'พักกลางวันที่ Hirugano Kogen Service Area'},
   {time:'13:30–14:15',title:'เดินทางไป Shirakawa-go',detail:'แผนระบุประมาณ 45 กม.'},
   {time:'14:15–16:30',title:'Shirakawa-go และ Ogimachi Castle Observation Deck'},
   {time:'16:30–17:20',title:'ขับรถเข้า Takayama',detail:'แผนระบุประมาณ 50 กม.'},
-  {time:'17:20–18:30',title:'Check-in และพักที่ Tabino Hotel'},
+  {time:'17:20–18:30',title:'เช็กอินและเข้าพักที่ Tabino Hotel'},
   {time:'18:30–20:30',title:'Dinner · Hida Beef และกลับโรงแรม'}
  ]},
- {date:'24 FEB',area:'Takayama · Shinhotaka',theme:'Hida Takayama & Japan Alps',hotel:'Tabino Hotel Hida Takayama',map:'https://www.google.com/maps/dir/Miyagawa+Morning+Market/Shinhotaka+Ropeway/Sanmachi+Suji/Hida+Folk+Village/',stops:[
+ {date:'24 FEB',area:'ทาคายาม่า · ชินโฮทากะ',theme:'ฮิดะทาคายาม่าและเทือกเขาเจแปนแอลป์',hotel:'Tabino Hotel Hida Takayama',map:'https://www.google.com/maps/dir/Miyagawa+Morning+Market/Shinhotaka+Ropeway/Sanmachi+Suji/Hida+Folk+Village/',stops:[
   {time:'08:30–09:30',title:'Miyagawa Morning Market'},
   {time:'09:30–10:30',title:'ขับรถไป Shinhotaka Ropeway',detail:'แผนระบุประมาณ 48 กม.'},
   {time:'10:30–13:00',title:'Shinhotaka Ropeway และชมวิว Japan Alps'},
@@ -84,26 +84,25 @@ const days: Day[] = [
   {time:'17:00–19:30',title:'Winter Hida Takayama Light-Up และ Dinner'},
   {time:'19:30–20:00',title:'กลับโรงแรมและพักผ่อน'}
  ]},
- {date:'25 FEB',area:'Takayama → Gero → Osaka',theme:'Return to Osaka · Return Rental Car',hotel:'Hotel Relief Namba Daikokuchou',map:'https://www.google.com/maps/dir/Takayama/Gero+Onsen/Toki+Premium+Outlets/Hotel+Relief+Namba+Daikokuchou/',stops:[
-  {time:'08:30–10:00',title:'Check-out และ Miyagawa Morning Market'},
-  {time:'10:00–11:00',title:'ขับรถไป Gero Onsen',detail:'แผนระบุประมาณ 50 กม.'},
-  {time:'11:00–13:00',title:'Gero Onsen Town และ Foot Bath'},
-  {time:'13:00–16:30',title:'เดินทางกลับ Osaka ผ่าน Toki Premium Outlets',detail:'แผนระบุช่วงขับรถหลักประมาณ 255 กม. / 3.5 ชม.'},
-  {time:'16:30–16:50',title:'Drop กระเป๋าที่ Hotel Relief Namba Daikokuchou'},
-  {time:'16:50–17:30',title:'เติมน้ำมันและคืนรถเช่า Toyota',map:'https://maps.app.goo.gl/PaGb5jZCftbLF58P6'},
-  {time:'18:15–19:15',title:'Namba Yasaka Shrine'},
-  {time:'19:15–22:00',title:'Dotonbori และ Shinsaibashi'}
+ {date:'25 FEB',area:'ทาคายาม่า → เกโระออนเซ็น → โอซาก้า',theme:'เดินทางกลับโอซาก้า · คืนรถเช่า',hotel:'Hotel Relief Namba Daikokuchou',map:'https://www.google.com/maps/dir/Takayama/Gero+Onsen/Toki+Premium+Outlets/Hotel+Relief+Namba+Daikokuchou/',stops:[
+  {time:'08:30–10:00 น.',title:'เก็บสัมภาระ เช็กเอาต์ และแวะตลาดเช้ามิยากาวะ',detail:'ซื้อของฝากและชิมขนมพุดดิ้งท้องถิ่น'},
+  {time:'10:00–11:00 น.',title:'ขับรถจากทาคายาม่าลงใต้สู่เมืองเกโระออนเซ็น',detail:'ใช้ทางหลวงหมายเลข 41 ระยะทางประมาณ 50 กม.'},
+  {time:'11:00–13:00 น.',title:'เที่ยวเมืองเกโระออนเซ็น (Gero Onsen)',detail:'เดินเล่นย่านออนเซ็น แช่เท้าฟรีริมแม่น้ำ และชิมพุดดิ้งอุ่น ๆ'},
+  {time:'13:00–16:30 น.',title:'แวะ Toki Premium Outlets และขับรถกลับโอซาก้า',detail:'ช่วงขับรถหลักประมาณ 255 กม. ใช้เวลาประมาณ 3.5 ชั่วโมง'},
+  {time:'16:30–16:50 น.',title:'ถึงโอซาก้า ฝากกระเป๋าที่ Hotel Relief Namba Daikokuchou'},
+  {time:'16:50–17:30 น.',title:'เติมน้ำมันและคืนรถเช่า Toyota',map:'https://maps.app.goo.gl/PaGb5jZCftbLF58P6'},
+  {time:'18:15–19:15 น.',title:'เดินเล่นศาลเจ้านัมบะ ยาซากะ (Namba Yasaka Shrine)'},
+  {time:'19:15–22:00 น.',title:'เดินเล่นโดทงโบริและชินไซบาชิ',detail:'เดินถ่ายรูปป้ายไฟและรับประทานอาหารค่ำ'}
  ]},
- {date:'26 FEB',area:'Osaka · Castle → Shinsekai → Umeda',theme:'Osaka Old Town & Final Shopping',hotel:'Hotel Relief Namba Daikokuchou',map:'https://www.google.com/maps/dir/Osaka+Castle/Shinsekai/Tsutenkaku/Janjan+Yokocho/Abeno+Harukas/Umeda+Sky+Building/',stops:[
-  {time:'09:30–10:15',title:'เดินทางจาก Daikokucho ไป Osaka Castle'},
-  {time:'10:15–12:15',title:'Osaka Castle และสวนรอบปราสาท'},
-  {time:'12:15–13:00',title:'เดินทางสู่ Shinsekai'},
-  {time:'13:00–14:30',title:'Lunch และ Shinsekai / Tsutenkaku'},
-  {time:'14:30–16:30',title:'Namba / Kuromon Market และช้อปปิ้ง'},
-  {time:'16:30–20:30',title:'Umeda / Osaka Station และ Umeda Sky Building'},
-  {time:'20:30 เป็นต้นไป',title:'Dinner และกลับโรงแรม'}
+ {date:'26 FEB',area:'โอซาก้า · ปราสาทโอซาก้า → ชินเซไก → อุเมดะ',theme:'โอซาก้าเมืองเก่าและช้อปปิ้งส่งท้าย',hotel:'Hotel Relief Namba Daikokuchou',map:'https://www.google.com/maps/dir/Osaka+Castle/Shinsekai/Tsutenkaku/Kuromon+Market/Umeda+Sky+Building/',stops:[
+  {time:'09:30–10:15 น.',title:'เดินทางจากย่านไดโคคุโจไปปราสาทโอซาก้า',detail:'ใช้รถไฟใต้ดิน Osaka Metro หรือรถประจำทาง'},
+  {time:'10:15–12:15 น.',title:'เดินชมสวน ถ่ายรูปปราสาทโอซาก้า และเข้าชมนิทรรศการประวัติศาสตร์ด้านใน'},
+  {time:'12:15–13:00 น.',title:'เดินทางไปย่านชินเซไก (Shinsekai)'},
+  {time:'13:00–14:30 น.',title:'รับประทานอาหารกลางวันและเที่ยวหอคอยสึเทนคาคุ (Tsutenkaku)',detail:'แนะนำอาหารคุชิคัตสึ (Kushikatsu) ซึ่งเป็นอาหารขึ้นชื่อของย่านนี้'},
+  {time:'14:30–16:30 น.',title:'เดินเล่นย่านนัมบะและตลาดคุโรมง (Kuromon Market)',detail:'เลือกซื้อของฝาก ขนม และเดินชมย่านการค้า'},
+  {time:'16:30–20:30 น.',title:'เดินทางไปย่านอุเมดะ (Umeda / Osaka Station) เพื่อช้อปปิ้งส่งท้าย',detail:'เลือกเดินห้าง Lucua, Grand Front Osaka หรือ Hankyu และชมวิวที่ Umeda Sky Building'}
  ]},
- {date:'27 FEB',area:'Osaka → Kansai Airport → Bangkok',theme:'Departure Day',hotel:'—',map:'https://www.google.com/maps/dir/Hotel+Relief+Namba+Daikokuchou/Nankai+Namba+Station/Kansai+International+Airport/',stops:[
+ {date:'27 FEB',area:'โอซาก้า → สนามบินคันไซ → กรุงเทพฯ',theme:'เดินทางกลับประเทศไทย',hotel:'—',map:'https://www.google.com/maps/dir/Hotel+Relief+Namba+Daikokuchou/Nankai+Namba+Station/Kansai+International+Airport/',stops:[
   {time:'06:45–07:30',title:'Check-out จากโรงแรม'},
   {time:'07:30–07:50',title:'เดินทางไป Nankai Namba Station'},
   {time:'08:00–08:45',title:'รถไฟ Nankai ไป Kansai International Airport (KIX)'},
