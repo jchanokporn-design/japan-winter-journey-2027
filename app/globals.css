@@ -11,3 +11,50 @@
 
 .day-hotel-card{margin:14px 0 22px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(20,35,55,.045)}.day-hotel-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:15px;border-bottom:1px solid var(--line)}.day-hotel-top h4{margin:5px 0;font:600 20px 'Playfair Display',serif;color:var(--navy)}.day-hotel-top small,.day-hotel-prices small{font-size:11px;color:var(--muted)}.day-hotel-prices{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 0}.day-hotel-prices>div{display:flex;flex-direction:column;gap:4px}.day-hotel-prices b{font-size:18px;color:var(--navy)}.day-hotel-prices span{font-size:14px;color:#92784b;font-weight:600}.day-hotel-prices p,.day-hotel-parking p{font-size:11px;color:var(--muted);line-height:1.7;margin:3px 0 0}.day-hotel-parking{background:#f7f6f1;padding:12px 14px;border-radius:9px}.day-hotel-parking b{font-size:12px;color:var(--navy)}.timeline-content .stop-fee{font-size:11px;color:#8b7041;background:#f8f4e9;padding:6px 9px;border-radius:6px;display:table;margin:6px 0;line-height:1.6}
 @media(max-width:680px){.day-hotel-card{padding:14px}.day-hotel-top{align-items:flex-start;flex-direction:column}.day-hotel-prices{grid-template-columns:1fr}.day-hotel-prices>div+div{border-top:1px solid var(--line);padding-top:12px}}
+
+
+/* Japan Winter Journey 2027 · Rising Sun palette */
+:root{
+ --navy:#7d1f2a;
+ --cream:#f7f0e5;
+ --gold:#b63a3d;
+ --sage:#d9c8b5;
+ --ink:#3e3030;
+ --muted:#827575;
+ --line:#eadfd4;
+}
+body{background:#fff;color:var(--ink)}
+.topbar{background:#fffaf4;border-bottom-color:#eadfd4}
+.brand{color:#7d1f2a}
+.monogram{border-color:#b63a3d;color:#b63a3d;background:#fffaf4}
+.topbar nav button{color:#6f5550}
+.topbar nav button:hover,.topbar nav .nav-active{color:#a72d35;border-bottom-color:#b63a3d}
+.nav-cta,.gold-button{background:#a92d36;color:#fff}
+.nav-cta:hover,.gold-button:hover{background:#7d1f2a}
+.hero{background-color:#7d1f2a}
+.hero-shade{background:linear-gradient(90deg,rgba(73,17,25,.82),rgba(94,26,32,.48),rgba(94,26,32,.08))}
+.eyebrow{color:#f4d9c9}
+.eyebrow.dark{color:#a33b40}
+.hero h1 i{color:#f3d8c4}
+.hero-copy>p{color:#fff4eb}
+.hero-label{border-color:#fff8}
+.hero-label span{color:#f5d8bd}
+.stats{background:#f7f0e5}
+.stats>div{border-right-color:#e5d6c9}
+.stats small{color:#8b7770}
+.stats strong,.section h2,.hotel h3,.day-hotel-top h4,.day-hotel-prices b,.day-hotel-parking b{color:#7d1f2a}
+.section.soft,.soft{background:#fbf7f1}
+.tag{border-color:#e4d3c6;color:#876b62}
+.hotel{border-color:#eadfd4;background:#fffdfa}
+.hotel-symbol{color:#b63a3d}
+.hotel small,.hotel-row small{color:#a33b40}
+.map-visual{background:radial-gradient(ellipse at 60% 50%,#f1e5d9,#f3e9df 65%,#ead9cf);border-color:#eadfd4}
+.map-point{background:#8f2632}
+.day-tabs button.selected{background:#a92d36;color:#fff;border-color:#a92d36}
+.day-detail{background:#fffdfa;border-color:#eadfd4}
+.day-hotel-parking{background:#f7f0e5}
+.timeline-dot{background:#b63a3d}
+.timeline-content .stop-fee{color:#8c3338;background:#fbf0e9}
+.note{background:#fbf5ee;border-color:#eadfd4}
+.site-footer{background:#6f2029;color:#fff4eb}
+.site-footer p,.site-footer span{color:#e8d4ca}
